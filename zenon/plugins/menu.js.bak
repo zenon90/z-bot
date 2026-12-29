@@ -1,0 +1,83 @@
+module.exports = {
+  command: 'اوامر',
+  description: 'يعرض واجهة البوت',
+  category: 'info',
+  async execute(sock, m) {
+    const groupId = m.key.remoteJid;
+
+    const message = `
+╭──〔 🔥 𝐇𝐘𝐃𝐑𝐀 𝐁𝐎𝐓 🔥 〕──╮
+┃ ❤️ أهلاً @${m.pushName || 'صديقي'}
+┃ 🔥 اكتب نقطة (.) قبل أي أمر
+⟐━━━━━━━⧉━━━━━━━⟐
+┃ 🕰 الوقت: ${new Date().toLocaleTimeString('ar-EG')}
+┃ 📜 التاريخ: ${new Date().toLocaleDateString('ar-EG')}
+┃ 🌒 اليوم: ${new Intl.DateTimeFormat('ar-EG', { weekday: 'long' }).format(new Date())}
+╰━━〔 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒 〕━━╯
+
+🧸 𝐀𝐋𝐋 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒 :
+
+⤷ group  
+⤷ ترفيه  
+⤷ zarf  
+⤷ أخرى  
+⤷ ألعاب  
+⤷ info  
+⤷ tools  
+⤷ admin  
+⤷ دين  
+⤷ fun  
+⤷ عام  
+⤷ الميديا  
+⤷ games  
+⤷ أذكار  
+⤷ إدارة  
+⤷ ممنوعات  
+⤷ developer  
+⤷ owner  
+⤷ تسلية  
+⤷ مزح  
+⤷ ديني  
+⤷ misc  
+⤷ ادارة  
+⤷ أدوات  
+⤷ انمي  
+⤷ edit  
+⤷ music  
+⤷ المجموعات  
+⤷ مفيد  
+⤷ معلومات  
+⤷ اسلامي  
+⤷ نقاط  
+⤷ anime  
+⤷ media  
+⤷ العاب  
+⤷ أنمي  
+⤷ الخدمات  
+⤷ تفاعلي  
+⤷ ادوات  
+⤷ الدراسة  
+⤷ صوتيات  
+⤷ game  
+⤷ مرح  
+⤷ النخبة  
+⤷ event  
+⤷ اعلان  
+⤷ utility  
+⤷ صور  
+⤷ نخبة  
+⤷ logo  
+⤷ أوامر المجموعة  
+⤷ مزاج  
+
+🧾 اكتب: .اوامر [اسم_الفئة] لعرض أوامرها
+
+╭────〔 𝐃𝐄𝐕 𝐈𝐍𝐅𝐎 〕────╮
+┃ 🔥 𝐎𝐖𝐍𝐄𝐑:      𝐇𝐘𝐃𝐑𝐀  
+┃ 🌑 𝐁𝐎𝐓 𝐍𝐀𝐌𝐄: 𝐇𝐘𝐃𝐑𝐀 𝐁𝐎𝐓  
+╰━〔 🔥 𝐇𝐘𝐃𝐑𝐀 𝐁𝐎𝐓 🔥 〕━━╯
+    `.trim();
+
+    await sock.sendMessage(groupId, { text: message }, { quoted: m });
+  }
+};
